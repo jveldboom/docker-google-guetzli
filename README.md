@@ -3,6 +3,9 @@ Run Google's Guetzli within Docker.
 
 Visit https://github.com/google/guetzli for Guetzli's full documentation
 
+> [!NOTE]
+> Guetzli is no longer maintained (the [upstream repo](https://github.com/google/guetzli) is archived). For new projects, consider [jpegli](https://github.com/google/jpegli), Google's successor. It produces similar or smaller standard JPEGs and runs orders of magnitude faster. [MozJPEG](https://github.com/mozilla/mozjpeg) is a widely packaged alternative. This image will keep working, but Guetzli itself will not receive updates.
+
 ## Usage
 ```sh
 docker run --rm -v $(pwd):/data ghcr.io/jveldboom/docker-google-guetzli:latest \
