@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   release:
+    # workflow_dispatch ignores push.branches, so guard manual runs to main as well
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
