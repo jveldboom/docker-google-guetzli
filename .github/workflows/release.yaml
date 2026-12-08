@@ -6,7 +6,10 @@ on:
     branches:
       - main
     paths:
-      - Dockerfile # only release when the Dockerfile changes, as it's the only build artifact
+      # only release when the image or how it's built changes
+      - Dockerfile
+      - .github/workflows/release.yaml
+  workflow_dispatch: # allow manual releases from the Actions tab or `gh workflow run release`
 
 permissions:
   contents: write
