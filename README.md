@@ -4,7 +4,19 @@ Run Google's Guetzli within Docker.
 Visit https://github.com/google/guetzli for Guetzli's full documentation
 
 > [!NOTE]
-> Guetzli is no longer maintained (the [upstream repo](https://github.com/google/guetzli) is archived). For new projects, consider [jpegli](https://github.com/google/jpegli), Google's successor. It produces similar or smaller standard JPEGs and runs orders of magnitude faster. [MozJPEG](https://github.com/mozilla/mozjpeg) is a widely packaged alternative. This image will keep working, but Guetzli itself will not receive updates.
+> **Guetzli is no longer maintained, so for new work use [docker-jpegli](https://github.com/jveldboom/docker-jpegli) instead.** It runs [jpegli](https://github.com/google/jpegli), Google's successor to Guetzli, the same way this image runs Guetzli, for both amd64 and arm64.
+>
+> On this repo's samples, at the same measured quality, jpegli made files 11–14% smaller in about a third of a second, compared with about a minute for Guetzli. Its quality numbers don't match Guetzli's, so use `--distance` instead of `--quality`:
+>
+> ```sh
+> # about the same quality as Guetzli --quality 85, in a smaller file
+> docker run --rm -v $(pwd):/data ghcr.io/jveldboom/docker-jpegli:latest \
+>   input.png output.jpg --distance 2.2
+> ```
+>
+> `--distance 1.9` matches what Guetzli's `--quality 85` aims for and gives slightly better quality. See the [docker-jpegli README](https://github.com/jveldboom/docker-jpegli#coming-from-guetzli) for other quality levels.
+>
+> This image will keep working, but Guetzli itself won't receive updates (the [upstream repo](https://github.com/google/guetzli) is archived).
 
 ## Usage
 ```sh
