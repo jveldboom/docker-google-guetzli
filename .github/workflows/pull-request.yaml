@@ -8,7 +8,10 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm] # amd64 and arm64
+    runs-on: ${{ matrix.runner }}
     env:
       IMAGE_INPUT_FILE: ./samples/bees.png
       IMAGE_OUTPUT_FILE: ./samples/bees-out-pr.jpg
