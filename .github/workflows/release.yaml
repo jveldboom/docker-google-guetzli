@@ -6,7 +6,15 @@ on:
     branches:
       - main
     paths:
-      - Dockerfile # only release when the Dockerfile changes, as it's the only build artifact
+      # only release when the image or how it's built changes
+      - Dockerfile
+      - .github/workflows/release.yaml
+  workflow_dispatch: # allow manual releases from the Actions tab or `gh workflow run release`
+
+# run releases one at a time so overlapping runs can't pick the same version
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -14,6 +22,8 @@ permissions:
 
 jobs:
   release:
+    # workflow_dispatch ignores push.branches, so guard manual runs to main as well
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
