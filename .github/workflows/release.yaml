@@ -11,6 +11,11 @@ on:
       - .github/workflows/release.yaml
   workflow_dispatch: # allow manual releases from the Actions tab or `gh workflow run release`
 
+# run releases one at a time so overlapping runs can't pick the same version
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 permissions:
   contents: write
   packages: write
